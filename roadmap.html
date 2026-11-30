@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>역산 로드맵 · 역곡습지 생태공원 민관거버넌스 협의과정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 공공 기록. 사실과 날짜가 주인공, 꾸밈은 최소.
+   IDEA: 습지 옆에 놓인 현장 기록장 — 날짜가 물길을 따라 흘러간다.
+   PICTURE: 첫 화면은 실제 역곡습지 사진과 시민설계안의 세 구역.
+   COLOUR and TYPE: 갈대숲 짙은 초록, 물길 파랑, 부들 갈색 포인트 / Gowun Batang 제목 + Noto Sans KR 본문.
+   LAYOUT: 머리 띠 → 구역 → 타임라인(필터·검색) → 시민설계안 → 데이터 표 → 출처. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#111712);--paper:light-dark(#ffffff,#18211a);--ink:light-dark(#18211b,#e7ece6);
+ --mute:light-dark(#5b6a5f,#a3b2a6);--line:light-dark(#dfe5dc,#2c3a2f);
+ --reed:light-dark(#1f3d2b,#16301f);--water:light-dark(#2b6d8c,#6fb3d2);--cat:light-dark(#8a5a2b,#d6a26b);
+ --chip:light-dark(#eef2ec,#223026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--water)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+html{scroll-padding-top:64px}
+/* hero */
+.hero{background:var(--reed);color:#eef3ec;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:10px 0 18px}
+.kicker{font-size:15px;color:#bcd0bf}
+.lead{font-size:17px;max-width:34em;color:#dfe9df}
+.result{margin:22px 0 0;padding:16px 18px;background:rgba(255,255,255,.07);border-radius:10px;font-size:16px}
+.result b{display:block;font-size:14px;color:#e4c08f;font-weight:500;margin-bottom:4px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:24px 0 clamp(28px,4vw,56px)}
+.stats div{font-size:14px;color:#bcd0bf}.stats strong{display:block;font:700 30px/1.1 "Gowun Batang",serif;color:#fff}
+.heroimg{margin:0;border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:4/3;background:#0e2216}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg figcaption{font-size:13px;color:#bcd0bf;padding:8px 2px}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.toc a{flex:none;padding:8px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--chip)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:46em}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--reed);color:#fff;border-color:var(--reed)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#3c6b4c}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);flex:1 1 220px}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9.5em;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--water),color-mix(in srgb,var(--water) 40%,transparent));border-radius:3px}
+.ev{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:0 2.4em;padding:0 0 34px;position:relative}
+.ev::before{content:"";position:absolute;left:calc(9.5em - 5px);top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--water)}
+.ev.key::before{background:var(--cat);border-color:var(--cat)}
+.when{text-align:right;font-weight:700;font-size:15px;color:var(--ink);white-space:normal;padding-top:1px}
+.when small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ev h3{font-size:21px;margin-bottom:6px}
+.tag{display:inline-block;font-size:13px;color:var(--mute);background:var(--chip);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.tag.k{color:var(--cat);background:color-mix(in srgb,var(--cat) 14%,transparent)}
+.ev ul{margin:4px 0 0;padding-left:1.1em;max-width:44em}
+.ev li{margin:3px 0}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px;padding-bottom:6px}
+.strip button{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.strip img{display:block;height:150px;width:auto;max-width:260px;object-fit:cover;background:var(--chip)}
+.empty{color:var(--mute);padding:20px 0}
+/* zones */
+.zones{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.zones figure{margin:0}.zones img{width:100%;border-radius:12px;display:block;cursor:zoom-in}
+.zones figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.zone{padding:16px 0;border-top:1px solid var(--line)}
+.zone h3{font-size:22px}.zone h3 span{font:500 14px "Noto Sans KR";color:var(--mute);margin-left:6px}
+.zone p{margin:6px 0 0}
+.z1 h3{color:#c0392b}.z2 h3{color:var(--cat)}.z3 h3{color:var(--water)}
+/* tables */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px;background:var(--chip);position:sticky;top:0}
+td.c{text-align:center;white-space:nowrap}
+.dot{color:var(--reed)}:root[data-theme=dark] .dot{color:#8fc79e}
+.note{font-size:13px;color:var(--cat)}
+.vegwrap{max-height:560px;overflow:auto}
+.scroll{overflow-x:auto}
+.counts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;font-size:14px;color:var(--mute)}
+.counts b{color:var(--ink);font-size:18px}
+.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* data */
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dl .card{padding:16px}
+.dl h3{font:700 17px "Noto Sans KR"}
+.dl p{margin:4px 0 12px;font-size:14px;color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.src{background:var(--reed);color:#dfe9df}
+.src a{color:#a9d4ea}.src h2{color:#fff}
+.src .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.src img{width:220px;background:#fff;border-radius:8px;padding:8px}
+.guide details{border-top:1px solid var(--line);padding:6px 0}.guide summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.guide ul{margin:0 0 8px;padding-left:1.2em}
+#lt details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+#lt summary{cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;min-height:44px}
+#lt summary b{font-weight:700}#lt summary span{color:var(--mute);font-size:14px;grid-column:2}
+#lt .lb{padding:0 16px 16px calc(7.5em + 30px);max-width:60em}#lt .lb p{margin:6px 0}
+.lib-h{font-size:22px;margin:30px 0 4px}.note2{color:var(--mute);font-size:14px;margin:0 0 10px}
+.strip.big img{height:220px;max-width:none}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:30px}
+.libgrid .card{padding:16px}.libgrid h4{margin:0 0 2px;font-size:17px}.libgrid .m{font-size:13px;color:var(--mute);margin-bottom:8px}.libgrid p{margin:0;font-size:15px}
+.libgrid .st{display:inline-block;margin-top:10px;font-size:13px;border-radius:6px;padding:1px 8px;background:var(--chip);color:var(--mute)}
+.src-line{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:600px){#lt summary{grid-template-columns:minmax(0,1fr)}#lt summary span{grid-column:1}#lt .lb{padding:0 16px 16px}.strip.big img{height:160px}}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(8,14,10,.92);display:none;z-index:20;padding:16px;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:calc(100vh - 120px);border-radius:6px}
+#lb p{color:#dfe9df;margin:0;font-size:14px;text-align:center;max-width:60em}
+#lb .bar{display:flex;gap:8px}
+#lb .btn{background:#253a2b;color:#fff;border-color:#3d5a45}
+@media(max-width:820px){.hero .wrap,.zones,.src .wrap{grid-template-columns:minmax(0,1fr)}.src img{width:180px}}
+@media(max-width:600px){
+ .tl::before{left:6px}.ev{grid-template-columns:minmax(0,1fr);padding-left:28px}.ev::before{left:1px}
+ .when{text-align:left;margin-bottom:4px}.ev h3{font-size:19px}.strip img{height:120px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.ev{animation:in .4s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style><style>
+.hero .wrap{display:block!important}.narrow{max-width:820px}.doc h2{margin-bottom:14px}.doc h3{font-size:20px;margin:22px 0 6px}
+.doc p,.doc li{max-width:44em}.doc ul{padding-left:1.2em}.doc li{margin:6px 0}
+.band.alt{background:var(--paper);border-block:1px solid var(--line)}
+.bdg{display:inline-block;font:500 12px/1.6 "Noto Sans KR";padding:0 7px;border-radius:5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.bdg.gov{background:color-mix(in srgb,var(--water) 16%,transparent);color:var(--water)}
+.bdg.sci{background:color-mix(in srgb,#5b7f3a 18%,transparent);color:light-dark(#3f6127,#a9d18a)}
+.bdg.press{background:color-mix(in srgb,var(--cat) 16%,transparent);color:var(--cat)}
+.bdg.citizen{background:var(--chip);color:var(--mute)}
+.apply{border-left:3px solid var(--cat);padding:4px 0 4px 14px;margin-top:16px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0}
+.ladder div{padding:12px;border-radius:10px;color:#fff;font-weight:700;font-size:17px}
+.ladder b{display:block;font:700 26px "Gowun Batang",serif;opacity:.7}.ladder small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.ladder div:nth-child(1){background:#1f3d2b}.ladder div:nth-child(2){background:#2f5a3e}.ladder div:nth-child(3){background:#4f7a52}.ladder div:nth-child(4){background:#8a5a2b}
+.figs{display:flex;flex-wrap:wrap;gap:10px 34px;margin:14px 0;color:var(--mute);font-size:14px}.figs strong{display:block;font:700 34px/1.1 "Gowun Batang",serif;color:var(--ink)}
+.bar{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:6px 0 16px;font-size:14px;color:#fff}
+.bar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}.bar span:first-child{background:#2b6d8c}.bar span:last-child{background:#9aa79d}
+.refs li{font-size:15px}
+@media(max-width:600px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{font-size:12px}}
+</style><style>
+.bdg.est{background:color-mix(in srgb,#b0413e 14%,transparent);color:light-dark(#9a3330,#f0a3a0)}
+.bdg.law{background:color-mix(in srgb,#5a4a8a 16%,transparent);color:light-dark(#4a3c78,#c3b6ee)}
+.bdg.opn{background:color-mix(in srgb,var(--cat) 16%,transparent);color:var(--cat)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:14px;color:#dfe9df}
+.legend .bdg{margin-left:0}
+.goal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:18px 0}
+.goal .card{padding:14px 16px}.goal h3{font:700 16px "Noto Sans KR";margin:0 0 4px}.goal p{margin:0;font-size:15px}
+.goal .n{font:700 22px "Gowun Batang",serif;color:var(--water);display:block}
+.steps{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:3px;background:linear-gradient(var(--cat),var(--water));border-radius:3px}
+.st{position:relative;padding:0 0 26px 62px}
+.st .m{position:absolute;left:0;top:0;width:45px;height:45px;border-radius:50%;background:var(--reed);color:#fff;display:grid;place-items:center;font:700 16px "Gowun Batang",serif;border:3px solid var(--bg)}
+.st:first-child .m{background:var(--cat)}
+.st h3{font-size:21px;margin:6px 0 2px}
+.st .when2{font-size:14px;color:var(--mute);margin-bottom:8px}
+.st dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:52em}
+.st dt{color:var(--mute);font-size:14px;padding-top:2px}.st dd{margin:0;font-size:15px}
+.st dd ul{margin:0;padding-left:1.1em}.st dd li{margin:2px 0}
+.cp{background:var(--chip);border-radius:12px;padding:14px 16px;margin:16px 0;max-width:52em}
+.cp ol{margin:6px 0 0;padding-left:1.3em}.cp li{margin:4px 0}
+.crit{counter-reset:c;list-style:none;padding:0;margin:14px 0}
+.crit li{counter-increment:c;padding:10px 0 10px 46px;position:relative;border-top:1px solid var(--line);max-width:48em}
+.crit li::before{content:counter(c);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:8px;background:var(--reed);color:#fff;display:grid;place-items:center;font-weight:700}
+.v{white-space:nowrap;font-weight:700;font-size:14px}
+.v.keep{color:light-dark(#2f6b3f,#8fc79e)}.v.mod{color:var(--cat)}.v.drop{color:light-dark(#9a3330,#f0a3a0)}.v.hold{color:var(--mute)}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.wk .card{padding:14px 16px}.wk h3{font:700 16px "Noto Sans KR";margin:0 0 6px}.wk ul{margin:0;padding-left:1.1em;font-size:15px}.wk li{margin:3px 0}
+.wk .tm{font-size:13px;color:var(--water);font-weight:700;display:block;margin-bottom:2px}
+.wide{max-width:1000px}
+@media(max-width:600px){.st{padding-left:52px}.steps::before{left:17px}.st .m{width:37px;height:37px;font-size:14px}.st dl{grid-template-columns:minmax(0,1fr)}.st dt{padding-top:6px}}
+</style></head>
+<body>
+<header class="band hero" style="padding-bottom:clamp(28px,4vw,56px)">
+ <div class="wrap">
+  <div class="kicker"><a href="index.html" style="color:#bcd0bf">← 아카이브 첫 화면</a> · <a href="purpose.html" style="color:#bcd0bf">의의와 목적</a></div>
+  <h1>역산 로드맵: 리와일딩 생태공원까지</h1>
+  <p class="lead">‘습지를 남긴 공원’이 완성된 모습을 먼저 측정할 수 있게 정의하고, 거기서 거꾸로 거슬러 올라오며 각 시점에 무엇이 결정되어야 하는지, 누가 결정하는지, 어떤 근거와 도구가 필요한지를 정리했습니다. 협의 기록(2024~2026. 11.)과 공문, 정부 매뉴얼에 기대어 썼지만, 앞으로의 일정과 판단은 상당 부분 <b>추정</b>입니다.</p>
+  <div class="result"><b>한 문장 요약</b>지금부터 2027년 상반기까지, ① 지구계획 변경과 공원조성계획에 핵심구역 경계를 고정하고 ② 실시설계에 ‘물이 유지되는가’를 성능기준으로 넣고 ③ 준공 전에 관리 주체·예산·시민 모니터링을 문서로 묶는 것. 나머지 활동은 이 세 가지를 돕는지로 우선순위를 정합니다.</div>
+  <div class="legend" aria-label="표시 안내">
+   <span><span class="bdg gov">기록·공문</span> 아카이브의 협의 기록과 공문</span>
+   <span><span class="bdg law">제도</span> 법령·정부 지침 (조문은 국가법령정보센터 대조 권장)</span>
+   <span><span class="bdg sci">학술</span> 연구 문헌</span>
+   <span><span class="bdg est">추정</span> 공식 일정이 없어 기록에서 역산한 것</span>
+   <span><span class="bdg opn">검토 의견</span> 이 페이지 작성자의 판단</span>
+  </div>
+ </div>
+</header>
+<nav class="toc" aria-label="목차"><div class="wrap">
+ <a href="index.html">기록</a><a href="purpose.html">의의와 목적</a><a href="#goal">최종 지점</a><a href="#ladder">역산 단계</a><a href="#path">가장 빠른 경로</a><a href="#who">누가 결정하나</a><a href="#criteria">선택 기준</a><a href="#design-check">시민설계안 점검</a><a href="#tools">기술·도구</a><a href="#next90">다음 90일</a><a href="#risks">위험</a><a href="#pitfalls">흔한 함정</a><a href="#refs">출처</a>
+</div></nav>
+<main class="doc">
+
+<section class="band" id="goal"><div class="wrap narrow">
+ <h2>1. 최종 지점: ‘완성’을 측정할 수 있게 정의하기</h2>
+ <p><b>결론부터:</b> “리와일딩 생태공원”이라는 말만으로는 행정과 사업시행자가 동의하고도 전혀 다른 결과물(잘 다듬은 조경 연못)을 만들 수 있습니다. 그래서 최종 지점을 아래처럼 <b>확인 가능한 상태</b>로 정했습니다. 목표 시점은 준공 뒤 5년이 지난 무렵(2032년 전후)으로 잡았습니다. <span class="bdg est">추정</span> 국립생태원 전수조사가 대체서식지의 대표적인 실패로 ‘3년 모니터링 뒤 방치’를 꼽았기 때문에, 그보다 긴 기간을 기준으로 삼았습니다. <span class="bdg gov">정부 보고서</span></p>
+ <div class="goal">
+  <div class="card"><span class="n">경계</span><h3>법정 계획에 고정된 핵심구역</h3><p>핵심구역 경계가 지구계획·공원조성계획 도면과 GIS 파일로 남아 있고, 담당자가 바뀌어도 바뀌지 않습니다.</p></div>
+  <div class="card"><span class="n">물</span><h3>번식기에 물이 고이는 습지</h3><p>장마철 큰비 뒤 얕은 웅덩이가 올챙이가 변태할 때까지 유지됩니다. 기준값은 2027년 기준선 조사로 정합니다.</p></div>
+  <div class="card"><span class="n">생명</span><h3>맹꽁이 번식 5년 연속 확인</h3><p>알·올챙이·어린 개체가 해마다 확인되고, 같은 방법으로 센 울음 지점 수가 줄지 않습니다.</p></div>
+  <div class="card"><span class="n">과정</span><h3>스스로 돌아가는 습지</h3><p>물길·천이·교란 같은 자연의 과정이 작동하되, 육화와 생태계교란 식물은 정해진 만큼만 관리합니다.</p></div>
+  <div class="card"><span class="n">연결</span><h3>숲과 끊기지 않는 이동로</h3><p>원미산 쪽 숲과 습지 사이 이동이 가능하고, 빗물받이·경계석이 양서류를 가두지 않습니다.</p></div>
+  <div class="card"><span class="n">돌봄</span><h3>관리 주체·예산·협약</h3><p>누가, 얼마로, 어떤 주기로 관리하는지가 문서로 있고, 시민 모니터링이 그 체계 안에 들어가 있습니다.</p></div>
+  <div class="card"><span class="n">함께</span><h3>주민과 아이들이 쓰는 공원</h3><p>이용구역과 관찰 동선이 핵심구역과 분리되어 있고, 무장애 동선으로 누구나 습지를 볼 수 있습니다.</p></div>
+  <div class="card"><span class="n">인정</span><h3>공식 인정과 교육</h3><p>관리청(부천시)이 자연공존지역(OECM) 신청이나 조례상 보전구역 지정을 검토하고, 산울림청소년센터 연계 환경교육이 정례화되어 있습니다.</p></div>
+ </div>
+ <p class="apply"><b>‘리와일딩’을 이 규모에 맞게 읽기:</b> 리와일딩은 사람이 모양을 만드는 복원이 아니라 물 흐름·천이·교란·분산 같은 생태계의 <b>과정</b>을 되살리는 접근입니다(Perino et al., 2019). <span class="bdg sci">학술 연구</span> 다만 몇 헥타르 규모의 도시 습지에서 ‘그냥 두기’는 맹꽁이에게 불리할 수 있습니다. 맹꽁이는 장마철에 생기는 얕고 트인 웅덩이에서 번식하는데, 방치하면 갈대·버드나무가 들어와 웅덩이가 메워지기 때문입니다. 실제로 식생조사에서 생태계교란 식물(돼지풀, 단풍잎돼지풀, 서양등골나물, 미국쑥부쟁이, 환삼덩굴)이 이미 기록되었습니다. <span class="bdg gov">식생조사 데이터</span> 그래서 이 페이지의 ‘리와일딩’은 <b>과정은 최대한 살리고, 개입은 최소한으로, 하지만 계획적으로</b> 하는 것을 뜻합니다. <span class="bdg opn">검토 의견</span></p>
+ <p style="font-size:15px;color:var(--mute)">연결되는 목표: SDG 15.5(멸종위기종 보호), 11.7(누구나 이용하는 녹지), 11.3·16.7(참여적 계획·의사결정), 4.7(지속가능발전교육). 쿤밍-몬트리올 글로벌 생물다양성 프레임워크 목표 3(보호지역·OECM 30%)과 목표 12(도시 녹지·수변 공간의 면적·질·연결성). <span class="bdg law">국제 프레임워크</span></p>
+</div></section>
+
+<section class="band alt" id="ladder"><div class="wrap narrow">
+ <h2>2. 거꾸로 거슬러 올라가는 여섯 단계</h2>
+ <p class="sub" style="margin-bottom:6px">맨 위가 최종 지점, 맨 아래가 지금 할 일입니다. 각 단계는 “그 다음 단계가 가능하려면 그 전에 무엇이 참이어야 하는가”라는 질문으로 거슬러 올라가며 만들었습니다. 시점은 2026. 11. 25. 간담회에서 부천시가 밝힌 “내년 하반기 조경 공사 시작 예정”을 기준으로 역산했습니다. <span class="bdg gov">협의 기록</span> <span class="bdg est">추정</span></p>
+ <ol class="steps">
+  <li class="st"><span class="m">M5</span><h3>장기 성과 확인과 공식 인정</h3><div class="when2">2029~2032년 무렵 <span class="bdg est">추정</span></div>
+   <dl><dt>참이어야 할 것</dt><dd>위 8개 최종 상태가 모니터링 자료로 입증됨</dd>
+   <dt>결정권자</dt><dd>부천시(공원관리청), 필요 시 기후에너지환경부·국립공원공단(국가보호지역통합DB)</dd>
+   <dt>산출물</dt><dd><ul><li>5년 모니터링 보고서와 관리효과성 점검</li><li>OECM 신청서: 매뉴얼상 신청 주체는 <b>관리·관할 주체</b>이므로 시민단체가 아니라 부천시 명의가 되어야 함 <span class="bdg law">OECM 매뉴얼</span></li></ul></dd>
+   <dt>판단 기준</dt><dd>매뉴얼은 장기 지속성의 최소 기준으로 20년을 검토하도록 제시. 관리계획이 20년을 내다보는가 <span class="bdg law">OECM 매뉴얼</span></dd></dl></li>
+  <li class="st"><span class="m">M4</span><h3>준공·인계 전에 관리 체계를 문서로</h3><div class="when2">2028~2029년 무렵 <span class="bdg est">추정</span></div>
+   <dl><dt>참이어야 할 것</dt><dd>LH가 공원을 부천시에 넘길 때 관리계획·예산·시민 참여가 함께 넘어감</dd>
+   <dt>결정권자</dt><dd>부천시 공원조성과, 부천시의회(예산·조례), LH(인계)</dd>
+   <dt>산출물</dt><dd><ul><li>습지 구역 관리계획(연간 작업: 교란 식물 제거, 육화 관리, 시설 점검)</li><li>관리 예산 편성과 시민 모니터링·관리 협약(산울림청소년센터 연계)</li><li>사후환경영향조사 결과의 공개와 시민 모니터링 자료와의 대조 <span class="bdg law">환경영향평가법 사후환경영향조사</span></li></ul></dd>
+   <dt>판단 기준</dt><dd>관리 책임이 한 기관·한 담당자에게 문서로 지정되었는가 (국립생태원 보고서의 ‘책임 기관 불분명’ 실패 유형을 피하는가)</dd></dl></li>
+  <li class="st"><span class="m">M3</span><h3>공사 중 비가역 손실 0건</h3><div class="when2">2027년 하반기 ~ 준공 <span class="bdg est">추정</span></div>
+   <dl><dt>참이어야 할 것</dt><dd>핵심구역 매립·수맥 단절·번식기 중장비 작업이 일어나지 않음</dd>
+   <dt>결정권자</dt><dd>LH 인천지역본부(단지조성3팀), 시공사·감리, 포획 허가 조건을 관리하는 유역환경청</dd>
+   <dt>산출물</dt><dd><ul><li>공사 중 보호 수칙: 측량한 진입 금지선과 표지, 번식기(대략 6~8월) 습지 인접 작업 제한, 시민 입회 절차</li><li>포획트랩 운영 수칙: 강우 시 즉시 점검, 침수 방지, 폐사 기록과 보고 (2025. 7. 18. 트랩 침수 폐사의 재발 방지)</li><li>주간 고정점 사진 기록</li></ul></dd>
+   <dt>근거</dt><dd>2025. 12. 26. 표시 경계를 넘은 복토가 확인되어 복원된 전례, 2026. 11. 9. 핵심구역 중장비 진입 금지 합의 <span class="bdg gov">협의 기록</span></dd></dl></li>
+  <li class="st"><span class="m">M2</span><h3>실시설계에 ‘성능기준’이 들어감</h3><div class="when2">2027년 상반기 <span class="bdg est">추정</span></div>
+   <dl><dt>참이어야 할 것</dt><dd>설계 도면이 아니라 <b>설계 조건</b>에 습지 보전 기준이 들어가 있음</dd>
+   <dt>결정권자</dt><dd>LH 본사 도시경관처와 설계 용역사(공원계획 수립), 부천시 공원조성과(협의) <span class="bdg gov">2026. 6. 4. 간담회</span></dd>
+   <dt>산출물</dt><dd><ul><li>성능기준서(반드시 / 가능하면 / 여유 있으면): 지하 수원과 물 흐름 유지, 번식기 담수, 핵심구역 내 신규 포장·조명 금지, 빗물받이 탈출로, 생태통로 폭(5. 6. 간담회 7m → 20m 검토)</li><li>습지-완충-이용 구역을 가로지르는 단면도 1장</li><li>시설 배치 검토: 근린공원의 공원시설 부지면적은 법령상 상한(40% 이하)이 있으므로 시설 목록은 ‘무엇을 뺄지’부터 <span class="bdg law">도시공원법 시행규칙</span></li></ul></dd>
+   <dt>판단 기준</dt><dd>부천시가 11. 25. 약속한 “지형이 바뀌어도 지하 수원과 물 흐름은 변화 없도록”이 측정 가능한 문장으로 설계 지침에 적혔는가 <span class="bdg gov">협의 기록</span></dd></dl></li>
+  <li class="st"><span class="m">M1</span><h3>지구계획 변경에서 공원 경계 지키기</h3><div class="when2">지금 ~ 2027년 초 (진행 중) <span class="bdg gov">협의 기록</span></div>
+   <dl><dt>참이어야 할 것</dt><dd>공원 부지가 줄지 않고, 습지 구역이 ‘보전’ 성격으로 계획에 반영됨</dd>
+   <dt>결정권자</dt><dd>국토교통부(지구계획 승인·변경), LH(변경 신청), 부천시(협의 의견) <span class="bdg law">공공주택 특별법 지구계획</span></dd>
+   <dt>왜 여기가 가장 중요한가</dt><dd>공공주택지구에서는 지구계획 승인으로 도시·군관리계획 결정 등 다른 인허가가 의제될 수 있어, 공원의 경계와 큰 틀이 지구계획 단계에서 정해질 가능성이 큽니다. <span class="bdg law">제도 해석 · 확인 필요</span> 부천시도 11. 25.에 “공원 바운더리가 달라지면 내용도 달라지므로 이 점에 주력”한다고 밝혔습니다. <span class="bdg gov">협의 기록</span></dd>
+   <dt>산출물</dt><dd><ul><li>변경안의 공원 관련 내용 확인 요청(부천시 경유), 의견청취 절차가 있으면 의견서 제출</li><li>지역구 국회의원·시의원을 통한 질의는 ‘반대’가 아니라 ‘공원 면적과 습지 보전 반영 여부 확인’으로 좁혀서</li></ul></dd></dl></li>
+  <li class="st"><span class="m">M0</span><h3>근거 패키지와 단일 요구안</h3><div class="when2">지금 ~ 2027년 2월</div>
+   <dl><dt>참이어야 할 것</dt><dd>시민사회가 협상 테이블에서 가장 정확한 공간·수문·생물 자료를 가진 쪽이 됨</dd>
+   <dt>산출물</dt><dd><ul><li>정보공개: 환경영향평가서 맹꽁이 조사·저감방안과 협의의견, 포획 허가 조건과 이주지 사후 모니터링, 수계 조사 요약</li><li>기준선: 겨울(잎 진 시기) 드론 정사영상, 웅덩이·물길 GIS, 수위 관측점</li><li>1쪽짜리 단일 요구안과 성능기준 초안</li><li>공동 회의록 체계(간담회 뒤 기관의 서면 확인)</li></ul></dd>
+   <dt>근거</dt><dd>11. 25. 간담회에서 부천시는 시민설계안의 보행데크 쪽 부지를 “습지 보존가치가 낮을 수 있다”며 재검토를 요청했습니다. 앞으로의 협의는 ‘어디가 얼마나 중요한가’라는 공간 근거의 싸움이 될 가능성이 큽니다. <span class="bdg gov">협의 기록</span> <span class="bdg opn">검토 의견</span></dd></dl></li>
+ </ol>
+</div></section>
+
+<section class="band" id="path"><div class="wrap narrow">
+ <h2>3. 가장 효율적인 경로: 세 개의 결정 지점에 힘을 모으기</h2>
+ <p>지금까지의 활동(모니터링, 민원, 공문, 토론회, 1인 시위, 기자회견, 워크숍, 정화활동)은 모두 의미가 있었지만, 한정된 시간과 사람으로 결과를 바꾸는 지점은 많지 않습니다. 남은 기간에 결과를 가장 크게 바꾸는 것은 아래 세 결정입니다. <span class="bdg opn">검토 의견</span></p>
+ <div class="cp"><b>핵심 경로 (순서대로, 앞이 늦어지면 뒤가 모두 늦어짐)</b>
+  <ol>
+   <li><b>경계를 계획에 고정</b> (지금~2027 초): 지구계획 변경과 공원조성계획. 한번 정해지면 다시 열기 가장 어려운 결정입니다.</li>
+   <li><b>물을 설계 조건으로</b> (2027 상반기): 습지를 ‘남겨 두었는데 마르는’ 실패가 가장 흔하고 눈에 늦게 띕니다. 수맥 자료 전면 공개가 어렵다면(11. 25. 부천시 입장) 자료 대신 <b>성능 지표</b>를 요구하는 것이 현실적입니다.</li>
+   <li><b>관리를 인계 조건으로</b> (준공 전): 관리 주체·예산·시민 참여가 문서로 넘어가지 않으면, 완성된 공원도 몇 년 안에 기능을 잃습니다.</li>
+  </ol>
+ </div>
+ <p>모든 활동을 “이 일이 세 결정 중 무엇을 돕는가”로 걸러 보면, 행사와 홍보는 <b>주민 지지와 다음 세대의 관리 인력</b>을 만드는 범위에서 유지하고, 그 밖의 에너지는 근거 자료와 공식 절차 대응으로 옮기는 것이 효율적입니다.</p>
+ <h3>마일스톤 점검표</h3>
+ <div class="card scroll"><table class="stack">
+  <thead><tr><th>시점</th><th>중간 목표</th><th>확인 방법</th></tr></thead>
+  <tbody>
+   <tr><td data-l="시점" class="mono">2027. 2.</td><td data-l="중간 목표">정보공개 결과 확보, 기준선 지도·수위 관측 시작, 단일 요구안 전달</td><td data-l="확인 방법">공개 결정 통지서, GIS 파일, 공문 접수번호</td></tr>
+   <tr><td data-l="시점" class="mono">2027. 3.</td><td data-l="중간 목표">지구계획 변경안의 공원 경계와 습지 반영 내용 확인</td><td data-l="확인 방법">부천시·LH 서면 회신</td></tr>
+   <tr><td data-l="시점" class="mono">2027. 5.</td><td data-l="중간 목표">설계 지침에 성능기준 반영 합의</td><td data-l="확인 방법">설계 용역 과업지시서 또는 회의 결과 공문</td></tr>
+   <tr><td data-l="시점" class="mono">2027. 6.~8.</td><td data-l="중간 목표">첫 표준화 번식기 조사(울음·산란 지점, 담수 기간)</td><td data-l="확인 방법">공개 데이터셋(위치 일반화)</td></tr>
+   <tr><td data-l="시점" class="mono">2027. 하반기</td><td data-l="중간 목표">공사 중 보호 수칙 합의, 시민 입회 운영</td><td data-l="확인 방법">수칙 문서, 주간 사진 기록, 위반 0건</td></tr>
+   <tr><td data-l="시점" class="mono">준공 전</td><td data-l="중간 목표">관리계획·예산·협약</td><td data-l="확인 방법">예산서, 협약서</td></tr>
+  </tbody>
+ </table></div>
+ <p style="font-size:14px;color:var(--mute)">시점은 모두 <span class="bdg est">추정</span>입니다. 실제 지구계획 변경·설계 일정이 확인되면 이 표를 먼저 고칩니다.</p>
+</div></section>
+
+<section class="band alt" id="who"><div class="wrap">
+ <h2>4. 누가 무엇을 결정하는가</h2>
+ <p class="sub">같은 요청이라도 결정권이 없는 곳에 보내면 ‘협의 예정’이라는 답만 돌아옵니다. 2025~2026 협의 기록과 공문에서 확인한 역할이며, 제도상 역할은 일반적인 절차를 적은 것입니다.</p>
+ <div class="card scroll"><table class="stack">
+  <thead><tr><th>기관</th><th>결정하는 것</th><th>시민사회가 가져갈 것</th><th>근거</th></tr></thead>
+  <tbody>
+   <tr><td data-l="기관">국토교통부</td><td data-l="결정">공공주택지구 지구계획 승인·변경(공원 경계)</td><td data-l="가져갈 것">직접보다는 부천시 협의 의견과 국회의원실 질의를 통해, 공원 면적·습지 반영 여부 확인</td><td data-l="근거"><span class="bdg law">제도</span> <span class="bdg gov">11. 25.</span></td></tr>
+   <tr><td data-l="기관">LH 본사 도시경관처 · 설계 용역사</td><td data-l="결정">공원 기본·실시설계</td><td data-l="가져갈 것">성능기준서, 단면도, 공간 근거 자료</td><td data-l="근거"><span class="bdg gov">6. 4.</span></td></tr>
+   <tr><td data-l="기관">LH 인천지역본부 단지조성3팀</td><td data-l="결정">토목·기초공사, 현장 관리, 포획·이주 시행</td><td data-l="가져갈 것">공사 중 보호 수칙, 입회 절차, 트랩 운영 수칙</td><td data-l="근거"><span class="bdg gov">12. 2. 공문, 9. 22.</span></td></tr>
+   <tr><td data-l="기관">시공사 · 감리</td><td data-l="결정">장비 동선, 작업 순서</td><td data-l="가져갈 것">측량된 금지선, 사전 일정 공유</td><td data-l="근거"><span class="bdg gov">11. 5., 11. 9.</span></td></tr>
+   <tr><td data-l="기관">부천시 공원조성과 자연생태팀</td><td data-l="결정">공원조성계획 협의, 준공 뒤 공원 관리</td><td data-l="가져갈 것">관리계획·협약 초안, 모니터링 자료, OECM 장기 검토</td><td data-l="근거"><span class="bdg gov">2. 12.~11. 25.</span></td></tr>
+   <tr><td data-l="기관">부천시 도시개발과</td><td data-l="결정">공공주택지구 관련 시 협의 창구</td><td data-l="가져갈 것">지구계획 변경 관련 질의</td><td data-l="근거"><span class="bdg gov">12. 3. 공문</span></td></tr>
+   <tr><td data-l="기관">유역환경청 (기후에너지환경부)</td><td data-l="결정">환경영향평가 협의 내용 이행 관리, 멸종위기종 포획 허가와 조건</td><td data-l="가져갈 것">협의 내용·허가 조건 이행 확인 요청 (역곡 건 허가 기관명은 확인 필요)</td><td data-l="근거"><span class="bdg law">환경영향평가법 · 야생생물법</span></td></tr>
+   <tr><td data-l="기관">부천시의회</td><td data-l="결정">관리 예산, 조례</td><td data-l="가져갈 것">관리 예산과 시민 참여 근거 조례 검토 요청</td><td data-l="근거"><span class="bdg law">제도</span></td></tr>
+   <tr><td data-l="기관">산울림청소년센터</td><td data-l="결정">인접 시설 운영, 교육 프로그램</td><td data-l="가져갈 것">관찰 거점(옥상 전망)·교육·관리 협업 역할 정의</td><td data-l="근거"><span class="bdg gov">5. 6., 11. 25.</span></td></tr>
+   <tr><td data-l="기관">입주 예정 주민 (약 5,500세대)</td><td data-l="결정">완공 뒤 공원의 실제 이용과 민원</td><td data-l="가져갈 것">아직 협의에 없는 가장 큰 장기 이해관계자. 입주 전후 접점 마련</td><td data-l="근거"><span class="bdg gov">2. 12.</span> <span class="bdg opn">검토 의견</span></td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="criteria"><div class="wrap narrow">
+ <h2>5. 핵심 선택 기준: 갈림길마다 쓰는 일곱 개의 질문</h2>
+ <p>설계 요소, 협의 안건, 활동 계획을 고를 때 위에서부터 순서대로 묻습니다. 앞의 질문에서 걸리면 뒤의 장점으로 덮지 않습니다. <span class="bdg opn">검토 의견</span></p>
+ <ol class="crit">
+  <li><b>되돌릴 수 있는가?</b> 매립, 수맥 단절, 고목 벌목처럼 되돌릴 수 없는 손실을 먼저 막습니다. 데크나 안내판은 나중에 고칠 수 있습니다.</li>
+  <li><b>물이 유지되는가?</b> 습지의 수원(원미산 계곡물·지하수)과 번식기 담수 기간에 영향을 주는지 봅니다.</li>
+  <li><b>맹꽁이의 한 해 전체를 담는가?</b> 번식 웅덩이만이 아니라, 1년 대부분을 땅속에서 보내는 주변 흙땅과 이동로까지 포함하는지 봅니다. 양서류 연구들은 습지 가장자리 바깥의 육상 서식지가 수십~수백 m에 이를 수 있다고 보고합니다(Semlitsch &amp; Bodie, 2003; 여러 종 종합, 맹꽁이 고유 자료는 별도 확인 필요). <span class="bdg sci">학술 연구</span></li>
+  <li><b>구속력이 있는가?</b> 구두 약속 &lt; 회의록 &lt; 공문 회신 &lt; 설계 지침·과업지시서 &lt; 법정 계획 도면 순으로 강합니다.</li>
+  <li><b>20년 동안 관리할 수 있는가?</b> 누가, 얼마로 관리하는지 답이 없는 시설은 결국 생태 부담이 됩니다.</li>
+  <li><b>누구나 쓸 수 있는가?</b> 어린이, 노인, 장애인, 습지를 처음 보는 주민이 핵심구역을 밟지 않고도 습지를 경험할 수 있는지 봅니다.</li>
+  <li><b>비용 대비 효과가 분명한가?</b> 같은 효과라면 새로 짓기보다 있는 것을 쓰는 쪽을 택합니다.</li>
+ </ol>
+</div></section>
+
+<section class="band alt" id="design-check"><div class="wrap">
+ <h2>6. 시민설계안을 선택 기준으로 점검하면</h2>
+ <p class="sub">2026. 9. 17. 제안한 시민설계안과 가이드라인(<a href="index.html#design">기록 페이지</a>)의 주요 요소를 위 기준으로 검토했습니다. 시민 33명이 만든 안의 취지를 존중하면서, 설계 단계에서 행정이 먼저 지적할 만한 지점을 미리 다듬자는 뜻입니다. <span class="bdg opn">검토 의견</span></p>
+ <div class="card scroll"><table class="stack">
+  <thead><tr><th>요소</th><th>판단</th><th>이유와 대안</th></tr></thead>
+  <tbody>
+   <tr><td data-l="요소">핵심구역 출입 차단 울타리</td><td data-l="판단"><span class="v keep">유지</span></td><td data-l="이유">단, 사람은 막고 양서류·소형 동물은 통과하는 형태(하단 틈)로 지정</td></tr>
+   <tr><td data-l="요소">완충구역 ‘보호구역에서 2m 이내’</td><td data-l="판단"><span class="v mod">수정</span></td><td data-l="이유">2m는 사람의 동선 기준이지 맹꽁이의 생활 기준이 아닙니다. 대상종 생태와 현장 여건으로 다시 정하고, 최소한 ‘비포장·무조명·무시설’ 띠로 성격을 정의</td></tr>
+   <tr><td data-l="요소">무장애 데크길 · 관망 데크</td><td data-l="판단"><span class="v mod">수정</span></td><td data-l="이유">핵심구역 밖에, 지면에서 띄운 형태, 야간 조명 없이. 11. 25. 부천시가 재검토를 요청한 구간은 공간 근거(웅덩이·울음 지점 지도)로 다시 협의</td></tr>
+   <tr><td data-l="요소">산울림청소년센터 옥상 전망대</td><td data-l="판단"><span class="v keep">유지</span></td><td data-l="이유">새 시설 없이 습지 전체를 볼 수 있고 비용이 낮음. 안전 기준만 검토</td></tr>
+   <tr><td data-l="요소">기존 주차장 부지 활용, 진입로·물길 유지</td><td data-l="판단"><span class="v keep">유지</span></td><td data-l="이유">새 포장 면적을 줄이고 물 흐름을 지킴. 부천시도 “주차장은 최대한 도로 쪽”이라고 밝힘(11. 25.)</td></tr>
+   <tr><td data-l="요소">맹꽁이 보호 펜스 · 로드킬 예방</td><td data-l="판단"><span class="v keep">유지·보강</span></td><td data-l="이유">빗물받이 탈출 경사로, 낮은 경계석, 유도 펜스를 설계 상세에 포함</td></tr>
+   <tr><td data-l="요소">텃밭 · 공원 자체 운영 밭</td><td data-l="판단"><span class="v mod">이동·조건부</span></td><td data-l="이유">비료·농약이 습지로 흘러들 수 있음. 이용구역 하류 쪽이 아닌 곳에, 무농약·무비료 규정과 함께</td></tr>
+   <tr><td data-l="요소">이용구역 소규모 물웅덩이</td><td data-l="판단"><span class="v mod">조건부</span></td><td data-l="이유">맹꽁이가 사람 많은 곳에 산란하는 ‘생태 함정’이 될 수 있어 위치를 핵심구역과 떨어뜨리고, 관찰용이면 물이 마르는 시기를 고려</td></tr>
+   <tr><td data-l="요소">무에너지 캠핑 · 비박 공간</td><td data-l="판단"><span class="v drop">제외 권고</span></td><td data-l="이유">맹꽁이는 밤에 활동하고 웁니다. 야간 체류·조명·소음은 핵심 활동 시간대와 정면으로 겹침</td></tr>
+   <tr><td data-l="요소">개울가 물레방아</td><td data-l="판단"><span class="v drop">제외 권고</span></td><td data-l="이유">물길 구조를 바꾸고 유지관리 비용이 큼. 물 흐름 유지 원칙과 충돌</td></tr>
+   <tr><td data-l="요소">터널 체험관 · 생태체험관 · 습지 교육실 신축</td><td data-l="판단"><span class="v hold">보류</span></td><td data-l="이유">산울림청소년센터 기존 공간을 먼저 활용. 시설 부지면적 상한과 관리비 부담</td></tr>
+   <tr><td data-l="요소">곤충 호텔 · 맹꽁이 조형물</td><td data-l="판단"><span class="v hold">낮은 우선순위</span></td><td data-l="이유">생태 효과보다 상징·교육 효과. 예산이 남을 때</td></tr>
+  </tbody>
+ </table></div>
+ <p style="max-width:48em;margin-top:16px">정리하면, 시민설계안은 <b>‘무엇을 지킬지’는 강하고 ‘무엇을 짓지 않을지’는 약합니다.</b> 설계 단계에서는 시설 목록보다 반드시 지킬 조건(성능기준)과 하지 않을 일 목록이 더 큰 힘을 가집니다.</p>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+ <h2>7. 필요한 기술과 도구</h2>
+ <p class="sub">대부분 무료이거나 적은 비용으로 시작할 수 있는 것들입니다. 비용은 대략적인 추정입니다.</p>
+ <div class="card scroll"><table class="stack">
+  <thead><tr><th>목적</th><th>도구·방법</th><th>주의할 점</th></tr></thead>
+  <tbody>
+   <tr><td data-l="목적">공식 자료 확보</td><td data-l="도구">정보공개포털(open.go.kr) 청구, 환경영향평가정보지원시스템(EIASS) 열람, 국가법령정보센터 조문 대조</td><td data-l="주의">LH도 정보공개 대상 기관. ‘의사결정 과정 중’ 정보는 비공개될 수 있으니 결정 뒤 재청구, 비공개 시 이의신청 <span class="bdg law">정보공개법</span></td></tr>
+   <tr><td data-l="목적">경계와 공간 근거</td><td data-l="도구">QGIS(무료), 드론 정사영상(잎 진 겨울), GPS 기록, 경계를 GeoJSON·SHP로 저장</td><td data-l="주의">드론은 비행 제한 구역과 공사장 촬영 동의 확인. OECM 신청에도 GIS 경계 파일이 필수 <span class="bdg law">OECM 매뉴얼</span></td></tr>
+   <tr><td data-l="목적">물(수문) 관측</td><td data-l="도구">웅덩이별 수위 눈금자와 고정점 사진(저비용), 압력식 수위 기록계, 기상청 부천 지역 강우 자료</td><td data-l="주의">공사구역 안 설치는 6. 4. 합의대로 공문으로 LH 허가 후. 강우량과 함께 기록해야 해석 가능</td></tr>
+   <tr><td data-l="목적">맹꽁이 조사</td><td data-l="도구">표준화된 울음 조사(같은 지점·시간대·강우 조건 기록), 소형 자동 녹음기(오픈소스 장비 등), 알·올챙이 지점 기록</td><td data-l="주의">멸종위기종은 허가 없이 포획·접촉 금지. 시민 조사는 소리와 관찰만 <span class="bdg law">야생생물법</span></td></tr>
+   <tr><td data-l="목적">식생·서식지 질</td><td data-l="도구">고정 사진점, 개방 수면 비율, 생태계교란 식물 위치 기록</td><td data-l="주의">이미 기록된 교란 식물의 연간 제거 계획 필요</td></tr>
+   <tr><td data-l="목적">데이터 공개</td><td data-l="도구">CSV + 데이터 사전(열 이름·단위·조사 방법), 생물 기록은 Darwin Core 형식, 버전 표기</td><td data-l="주의">멸종위기종 정확한 위치는 공개본에서 일반화(격자 단위). 원본은 관리 주체와만 공유</td></tr>
+   <tr><td data-l="목적">시민과학 플랫폼</td><td data-l="도구">네이처링, iNaturalist</td><td data-l="주의">멸종위기종 좌표 자동 가림 여부를 먼저 확인</td></tr>
+   <tr><td data-l="목적">협의 기록과 약속 추적</td><td data-l="도구">공동 회의록(회의 뒤 7일 안에 기관 확인 요청), 약속 이행표(약속·기관·기한·상태)</td><td data-l="주의">순환보직으로 담당자가 바뀌어도 이어지게 공문으로 남김</td></tr>
+   <tr><td data-l="목적">설계 소통</td><td data-l="도구">성능기준서(반드시/가능하면/여유 있으면), 단면도, 국내 사례(청주 원흥이방죽 두꺼비생태공원)</td><td data-l="주의">형태는 설계자에게 맡기고 조건을 요구하는 편이 받아들여지기 쉬움</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band alt" id="next90"><div class="wrap">
+ <h2>8. 다음 90일 (2026. 12. ~ 2027. 2.)</h2>
+ <p class="sub">겨울은 맹꽁이가 땅속에 있어 현장 조사는 적지만, 계획과 서류가 움직이는 시기입니다. 2027년 번식기 전에 준비가 끝나야 합니다.</p>
+ <div class="wk">
+  <div class="card"><span class="tm">12월</span><h3>정보공개 청구</h3><ul><li>환경영향평가서 맹꽁이 조사·저감방안, 협의의견 (EIASS 먼저 확인)</li><li>포획 허가서와 조건, 이주지 사후 모니터링 계획·결과</li><li>수계 조사 결과 요약 또는 성능 지표</li></ul></div>
+  <div class="card"><span class="tm">12월~1월</span><h3>단일 요구안 만들기</h3><ul><li>여러 단체의 요구를 1쪽으로 통합</li><li>시민설계안을 성능기준(반드시/가능하면/여유 있으면)으로 재구성</li><li>‘하지 않을 일’ 목록 포함</li></ul></div>
+  <div class="card"><span class="tm">1월~2월</span><h3>기준선 만들기</h3><ul><li>잎 진 시기 드론 정사영상</li><li>웅덩이·물길·우물·참나무 군락 GIS화</li><li>수위 관측점 설치 협의(공문)</li></ul></div>
+  <div class="card"><span class="tm">2027년 초</span><h3>후속 간담회 안건</h3><ul><li>지구계획 변경안의 공원 경계 공유</li><li>설계 일정과 성능기준 협의</li><li>공동 회의록 방식 합의</li></ul></div>
+  <div class="card"><span class="tm">2월</span><h3>번식기 조사 설계</h3><ul><li>조사 지점·시간·방법 표준화</li><li>조사자 교육(청소년 포함), 전문가 자문</li><li>데이터 공개 방식(위치 일반화) 결정</li></ul></div>
+  <div class="card"><span class="tm">상시</span><h3>사람과 조직</h3><ul><li>기록·연락 담당을 2명 이상으로</li><li>입주 예정 주민·인근 주민과 첫 접점</li><li>1년 활동 계획을 세 결정 지점 기준으로 정리</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="risks"><div class="wrap">
+ <h2>9. 위험과 대응</h2>
+ <div class="card scroll"><table class="stack">
+  <thead><tr><th>위험</th><th>신호</th><th>대응</th></tr></thead>
+  <tbody>
+   <tr><td data-l="위험">습지가 남았지만 서서히 마름</td><td data-l="신호">큰비 뒤 담수 기간이 해마다 짧아짐</td><td data-l="대응">수위 관측, 설계 성능기준, 부족할 때의 보완 조치를 관리계획에 미리 적기</td></tr>
+   <tr><td data-l="위험">지구계획 변경으로 공원 경계 축소</td><td data-l="신호">변경안 공유 지연, ‘협의 중’ 답변 반복</td><td data-l="대응">부천시 경유 서면 확인, 의원실 질의, 의견청취 절차 확인</td></tr>
+   <tr><td data-l="위험">담당자 교체로 합의가 사라짐</td><td data-l="신호">새 담당자가 이전 합의를 모름</td><td data-l="대응">공동 회의록과 공문 회신으로 합의를 기관 기록에 남기기</td></tr>
+   <tr><td data-l="위험">공사 중 우발적 훼손</td><td data-l="신호">경계 표지 훼손, 사전 일정 공유 없음</td><td data-l="대응">측량 금지선, 입회, 사진 기록, 당일 보고 연락 체계 (2025. 12. 26. 전례)</td></tr>
+   <tr><td data-l="위험">완공 뒤 이용 압력</td><td data-l="신호">샛길, 반려동물 출입, 야간 조명 민원</td><td data-l="대응">동선 분리, 번식기 안내, 주민 모니터링단</td></tr>
+   <tr><td data-l="위험">육화와 생태계교란 식물 확산</td><td data-l="신호">개방 수면 감소, 교란 식물 면적 증가</td><td data-l="대응">관리계획에 연간 작업으로 명시</td></tr>
+   <tr><td data-l="위험">갈등 격화로 소통 단절</td><td data-l="신호">공문이 요구와 경고 위주로 바뀜</td><td data-l="대응">피해(2025. 7. 18. 폐사 등)를 함께 인정하고 재발 방지 절차를 같이 만드는 회복적 대화</td></tr>
+   <tr><td data-l="위험">시민 활동가의 소진</td><td data-l="신호">소수에게 연락·기록이 몰림</td><td data-l="대응">역할 분산, 활동을 세 결정 지점 중심으로 줄이기</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band alt" id="pitfalls"><div class="wrap">
+ <h2>10. 도시 습지 보전에서 흔한 함정과 대응</h2>
+ <p class="sub">역곡습지만의 이야기가 아니라, 개발지구 안의 습지를 지키려는 다른 지역도 참고할 수 있도록 일반화해 적었습니다. <span class="bdg opn">검토 의견</span></p>
+ <div class="card scroll"><table class="stack">
+  <thead><tr><th>흔한 함정</th><th>더 나은 방법</th></tr></thead>
+  <tbody>
+   <tr><td data-l="함정">목표를 개념어로만 말함 (생추어리, 리와일딩, 원형보전)</td><td data-l="대안">측정 가능한 최종 상태와 성능기준으로 번역</td></tr>
+   <tr><td data-l="함정">결정권이 없는 곳에, 결정이 끝난 뒤에 의견을 냄</td><td data-l="대안">결정 일정표를 만들고 공식 절차(의견청취, 설계 협의)에 맞춰 제출</td></tr>
+   <tr><td data-l="함정">구두 약속을 성과로 여김</td><td data-l="대안">회의 뒤 서면 확인, 설계 지침·도면 반영 여부로 성과를 셈</td></tr>
+   <tr><td data-l="함정">웅덩이(번식지)만 지키고 물과 주변 흙땅은 놓침</td><td data-l="대안">수원·물길과 육상 서식지·이동로까지 하나의 단위로 다룸</td></tr>
+   <tr><td data-l="함정">시설 희망 목록을 설계안으로 제출</td><td data-l="대안">조건과 ‘하지 않을 일’을 주고, 형태는 설계자에게</td></tr>
+   <tr><td data-l="함정">가치 주장은 많고 정량 자료는 적음</td><td data-l="대안">표준화된 반복 조사로 같은 방법의 추세 자료를 쌓음</td></tr>
+   <tr><td data-l="함정">완공을 끝으로 봄</td><td data-l="대안">관리 주체·예산·모니터링이 준공 전에 정해지게 함</td></tr>
+   <tr><td data-l="함정">상대 기관을 한 덩어리의 반대편으로 봄</td><td data-l="대안">기관 안의 우군(자연생태팀 등)과 각 기관의 제약(공기, 비용, 안전 책임)을 구분해 함께 풀 문제로 만듦</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="refs"><div class="wrap narrow">
+ <h2>출처</h2>
+ <h3>이 아카이브의 기록</h3>
+ <ul class="refs">
+  <li>부천시지속가능발전협의회 (2026). 「역곡습지 관련 협의과정」(2026. 11. 9.) — 2026. 2. 12., 3. 17., 5. 6., 6. 4., 9. 22., 11. 5., 11. 9., 11. 25. 간담회·현장 기록 (<code>data/timeline.json</code>)</li>
+  <li>LH 공문(2025. 12. 2.), 부천시 도시개발과 공문(2025. 12. 3.), 도시숲시민모임·부천지속협 공문(2026. 7. 31.~9. 17.) (<code>data/letters.json</code>)</li>
+  <li>역곡습지 식생조사 4회 (2025. 7. 22.~2026. 7. 29.) (<code>data/vegetation.csv</code>)</li>
+ </ul>
+ <h3>정부 자료와 제도</h3>
+ <ul class="refs">
+  <li>환경부·국립공원공단. 「한국형 자연공존지역(OECM) 매뉴얼」 — 발굴 기준(안) p.11, 발굴 단계(준비·선별·합의 신청·종합평가)와 신청 주체(관리·관할 주체), 장기 지속성 20년 검토, GIS 경계 자료</li>
+  <li>환경부·국립생태원 (2025). 「대체서식지 조성 및 관리 개선방안 마련 최종보고서」 — 사후관리 미비(3년 모니터링 뒤 방치), 책임 기관 불분명</li>
+  <li>「공공주택 특별법」 지구계획 승인·변경(제17조)과 다른 법률에 따른 인허가 의제(제18조)</li>
+  <li>「도시공원 및 녹지 등에 관한 법률」과 같은 법 시행규칙 — 공원조성계획, 근린공원의 공원시설 부지면적 기준(40% 이하)</li>
+  <li>「환경영향평가법」 — 협의 내용의 이행(제35조), 사후환경영향조사(제36조)</li>
+  <li>「야생생물 보호 및 관리에 관한 법률」 — 멸종위기 야생생물 포획 금지와 허가(제14조)</li>
+  <li>「공공기관의 정보공개에 관한 법률」 — 비공개 대상 정보(제9조)와 이의신청</li>
+  <li>생물다양성협약 (2022). 결정 15/4 쿤밍-몬트리올 글로벌 생물다양성 프레임워크 (목표 3, 목표 12)</li>
+  <li>UNESCO (2020). <i>Education for Sustainable Development: A Roadmap (ESD for 2030)</i></li>
+ </ul>
+ <h3>학술 문헌</h3>
+ <ul class="refs">
+  <li>Perino, A., Pereira, H. M., Navarro, L. M., et al. (2019). Rewilding complex ecosystems. <i>Science</i>, 364(6438), eaav5570.</li>
+  <li>Semlitsch, R. D., &amp; Bodie, J. R. (2003). Biological criteria for buffer zones around wetlands and riparian habitats for amphibians and reptiles. <i>Conservation Biology</i>, 17(5), 1219–1228.</li>
+ </ul>
+ <p style="font-size:14px;color:var(--mute)">법령 조문 번호는 2026년 11월 기준으로 적었으며, 인용 전에 국가법령정보센터(law.go.kr)에서 현행 조문을 대조해 주세요. 향후 일정과 ‘검토 의견’은 공식 결정이 아니며, 새 공문이나 회의 결과가 나오면 이 페이지를 고칩니다.</p>
+</div></section>
+</main>
+<footer class="band src"><div class="wrap"><div><p>부천시지속가능발전협의회 · 역곡습지 생태공원 민관거버넌스 협의과정 · <a href="index.html">첫 화면으로</a> · <a href="purpose.html">의의와 목적</a></p></div></div></footer>
+</body>
+</html>
